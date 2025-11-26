@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>XSS Test</title>
+</head>
+<body>
+    <div id="class-list"></div>
+
+    <script type="module">
+        import { renderClassDashboard } from './ui.js';
+        import * as storage from './storage.js';
+
+        // Mock storage module
+        storage.getAppData = () => ({
+            classes: {
+                'xss-class': {
+                    name: '<img src=x onerror=alert("XSS")>',
+                    level: '2AC'
+                }
+            },
+            students: {}
+        });
+
+        console.log('Running XSS vulnerability test...');
+
+        // Run the function
+        renderClassDashboard();
+
+        // Check if the malicious HTML was rendered
+        const classListEl = document.getElementById('class-list');
+        if (classListEl.innerHTML.includes('<img')) {
+            console.error('TEST FAILED: XSS vulnerability detected.');
+            document.body.style.backgroundColor = 'red';
+        } else {
+            console.log('TEST PASSED: No XSS vulnerability detected.');
+            document.body.style.backgroundColor = 'green';
+        }
+    </script>
+</body>
+</html>

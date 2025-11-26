@@ -80,7 +80,10 @@ export function renderClassDashboard() {
     });
     classListEl.innerHTML = '';
     if (Object.keys(classes).length === 0) {
-        classListEl.innerHTML = `<p class="text-gray-500 text-center col-span-full py-10">Aucune classe n'a encore été ajoutée.</p>`;
+        const p = document.createElement('p');
+        p.className = 'text-gray-500 text-center col-span-full py-10';
+        p.textContent = "Aucune classe n'a encore été ajoutée.";
+        classListEl.appendChild(p);
     } else {
         for (const className in classes) {
             const classData = classes[className];
@@ -88,7 +91,55 @@ export function renderClassDashboard() {
             const card = document.createElement('div');
             card.className = 'class-card';
             card.setAttribute('data-class-name', className);
-            card.innerHTML = `<div><span class="level-badge">${classData.level}</span><h3 class="class-card-title">${classData.name}</h3><p class="class-card-info"><i class="fas fa-users text-gray-400"></i><span>${count} élève(s)</span></p></div><div class="card-actions"><button class="action-btn" data-action="stats" title="Statistiques de la classe"><i class="fas fa-chart-line"></i></button><button class="action-btn edit-btn" data-action="edit" title="Modifier la classe"><i class="fas fa-pen"></i></button><button class="action-btn delete-btn" data-action="delete" title="Supprimer la classe"><i class="fas fa-trash"></i></button></div>`;
+
+            const div = document.createElement('div');
+            const levelBadge = document.createElement('span');
+            levelBadge.className = 'level-badge';
+            levelBadge.textContent = classData.level;
+            div.appendChild(levelBadge);
+
+            const title = document.createElement('h3');
+            title.className = 'class-card-title';
+            title.textContent = classData.name;
+            div.appendChild(title);
+
+            const info = document.createElement('p');
+            info.className = 'class-card-info';
+            const icon = document.createElement('i');
+            icon.className = 'fas fa-users text-gray-400';
+            info.appendChild(icon);
+            const span = document.createElement('span');
+            span.textContent = `${count} élève(s)`;
+            info.appendChild(span);
+            div.appendChild(info);
+
+            card.appendChild(div);
+
+            const actions = document.createElement('div');
+            actions.className = 'card-actions';
+            const statsButton = document.createElement('button');
+            statsButton.className = 'action-btn';
+            statsButton.setAttribute('data-action', 'stats');
+            statsButton.title = 'Statistiques de la classe';
+            statsButton.innerHTML = `<i class="fas fa-chart-line"></i>`;
+            actions.appendChild(statsButton);
+
+            const editButton = document.createElement('button');
+            editButton.className = 'action-btn edit-btn';
+            editButton.setAttribute('data-action', 'edit');
+            editButton.title = 'Modifier la classe';
+            editButton.innerHTML = `<i class="fas fa-pen"></i>`;
+            actions.appendChild(editButton);
+
+            const deleteButton = document.createElement('button');
+            deleteButton.className = 'action-btn delete-btn';
+            deleteButton.setAttribute('data-action', 'delete');
+            deleteButton.title = 'Supprimer la classe';
+            deleteButton.innerHTML = `<i class="fas fa-trash"></i>`;
+            actions.appendChild(deleteButton);
+
+            card.appendChild(actions);
+
             classListEl.appendChild(card);
         }
     }
